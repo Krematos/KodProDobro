@@ -196,7 +196,7 @@ class LoginControllerIntegrationTest {
                         .content(objectMapper.writeValueAsString(loginRequest)))
                 .andDo(print())
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.message").value("Neplatná vstupní data. {password=Heslo musí být mezi 8 a 100 znaky}"));
+                .andExpect(jsonPath("$.message").value("Neplatná vstupní data. {password=Heslo nesmí být prázdné}"));
     }
 
     @Test

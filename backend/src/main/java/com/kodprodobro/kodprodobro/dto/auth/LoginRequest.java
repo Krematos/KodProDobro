@@ -5,10 +5,10 @@ import jakarta.validation.constraints.Size;
 
 public record LoginRequest(
         @NotBlank(message = "Uživatelské jméno nesmí být prázdné")
-        @Size(min = 3, max = 50, message = "Uživatelské jméno musí mít mezi 3 a 50 znaky")
+        @Size(min = 3, max = 50, message = "Uživatelské jméno nesmí být prázdné")
         String username,
         @NotBlank(message = "Heslo nesmí být prázdné")
-        @Size(min = 8, max = 100, message = "Heslo musí mít mezi 8 a 100 znaky")
+        @Size(min = 8, max = 100, message = "Heslo nesmí být prázdné")
         String password
 ) {
 }

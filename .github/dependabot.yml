@@ -1,0 +1,70 @@
+version: 2
+updates:
+  # -------------------------------------------------------------
+  # 1. Backend: Maven (Spring Boot & Java 21) v adresáři /backend
+  # -------------------------------------------------------------
+  - package-ecosystem: "maven"
+    directory: "/backend"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/Prague"
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: "chore(deps-backend)"
+    labels:
+      - "dependencies"
+      - "backend"
+      - "java"
+    groups:
+      # Seskupí minor a patch updaty do jednoho PR
+      backend-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
+
+  # -------------------------------------------------------------
+  # 2. Frontend: npm (React, Vite, Tailwind) ve složce /frontend
+  # -------------------------------------------------------------
+  - package-ecosystem: "npm"
+    directory: "/frontend"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/Prague"
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: "chore(deps-frontend)"
+    labels:
+      - "dependencies"
+      - "frontend"
+      - "javascript"
+    groups:
+      # Vývojové závislosti pohromadě (types, vite)
+      dev-dependencies:
+        dependency-type: "development"
+        update-types:
+          - "minor"
+          - "patch"
+      # Produkční závislosti pohromadě
+      prod-dependencies:
+        dependency-type: "production"
+        update-types:
+          - "minor"
+          - "patch"
+
+  # -------------------------------------------------------------
+  # 3. GitHub Actions Workflows v .github/workflows
+  # -------------------------------------------------------------
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "ci(actions)"
+    labels:
+      - "dependencies"
+      - "ci"
